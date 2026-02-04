@@ -1,0 +1,17 @@
+﻿@model DemoTasks.Models.EmpRegistration
+@{
+    ViewBag.Title = "Home Page";
+}
+
+<div style="max-width:600px; margin:50px auto; text-align:center; font-family:Arial, sans-serif;">
+    <h1>Welcome, @Model.Fullname!</h1>
+    <p>Your Employee ID: @Model.EmpId</p>
+    <p>Your Email: @Model.Email</p>
+
+    <div style="margin-top:30px;">
+        <a href="@Url.Action("Logout", "Employee")"
+           style="background-color:#f44336; color:white; padding:10px 20px; text-decoration:none; border-radius:5px;">
+            Logout
+        </a>
+    </div>
+</div>

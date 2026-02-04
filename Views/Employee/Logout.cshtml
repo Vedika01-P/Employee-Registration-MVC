@@ -1,0 +1,22 @@
+﻿
+@{
+    ViewBag.Title = "Logout";
+}
+
+<h2>Logout</h2>
+
+
+<div style="text-align:center; margin-top:50px; font-family:Arial, sans-serif;">
+    <h2>You have been successfully logged out!</h2>
+    <p>Redirecting to login page...</p>
+    <a href="@Url.Action("Login", "Employee")">Click here if not redirected</a>
+</div>
+
+<script>
+    // Redirect automatically after 3 seconds
+    setTimeout(function(){
+        window.location.href = '@Url.Action("Login","Employee")';
+    }, 3000);
+</script>
+
+

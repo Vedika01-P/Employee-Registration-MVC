@@ -1,0 +1,70 @@
+﻿@model DemoTasks.Models.EmpRegistration
+
+@{
+    ViewBag.Title = "Register";
+}
+
+<h2>Register</h2>
+
+@using (Html.BeginForm("Register", "Employee", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div>
+        @Html.LabelFor(m => m.Fullname)
+        @Html.TextBoxFor(m => m.Fullname, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Fullname, "", new { @class = "text-danger" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Email)
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.MobileNo)
+        @Html.TextBoxFor(m => m.MobileNo, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.MobileNo, "", new { @class = "text-danger" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Gender)
+        <br />
+
+        @Html.RadioButtonFor(m => m.Gender, "Male") <span>Male</span>
+        &nbsp;&nbsp;
+
+        @Html.RadioButtonFor(m => m.Gender, "Female") <span>Female</span>
+        &nbsp;&nbsp;
+
+        @Html.RadioButtonFor(m => m.Gender, "Other") <span>Other</span>
+
+        <br />
+        @Html.ValidationMessageFor(m => m.Gender, "", new { @class = "text-danger" })
+    </div>
+
+
+    <div>
+        @Html.LabelFor(m => m.EmpAddress)
+        @Html.TextAreaFor(m => m.EmpAddress, new { @class = "form-control", rows = 3 })
+        @Html.ValidationMessageFor(m => m.EmpAddress, "", new { @class = "text-danger" })
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">
+        Register
+    </button>
+}
+
+@if (ViewBag.Message != null)
+{
+    <p style="color:green; margin-top:10px;">
+        @ViewBag.Message
+    </p>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

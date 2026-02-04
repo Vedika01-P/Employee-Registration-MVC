@@ -1,0 +1,12 @@
+# Build results
+bin/
+obj/
+
+# Visual Studio files
+.vs/
+
+# NuGet packages
+packages/
+
+# Sensitive config
+Web.config
